@@ -1,0 +1,332 @@
+/* ============================================
+   SOPHIA — Shared Design System
+   Black & White, Inter font
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* ---- Auth page shell ---- */
+.sophia-page {
+  min-height: 100vh;
+  min-height: 100svh;
+  background: #f5f5f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Inter', system-ui, sans-serif;
+  padding: 32px 16px;
+  box-sizing: border-box;
+}
+
+.sophia-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 48px 40px;
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 20px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.04), 0 12px 48px rgba(0,0,0,0.07);
+}
+
+@media (max-width: 480px) {
+  .sophia-card {
+    padding: 32px 20px;
+    border-radius: 16px;
+  }
+}
+
+/* ---- Logo ---- */
+.sophia-logo {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+.sophia-logo-text {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  color: #0a0a0a;
+}
+.sophia-logo-dot {
+  font-size: 30px;
+  font-weight: 800;
+  color: #0a0a0a;
+  line-height: 1;
+}
+
+/* ---- Typography ---- */
+.sophia-heading {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0a0a0a;
+  margin: 0 0 6px;
+  text-align: center;
+  letter-spacing: -0.4px;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+.sophia-subheading {
+  font-size: 14px;
+  color: #737373;
+  text-align: center;
+  margin: 0 0 28px;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* ---- Error alert ---- */
+.sophia-error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ---- Form ---- */
+.sophia-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.sophia-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sophia-field label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #262626;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+.sophia-field input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid #e5e5e5;
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: 'Inter', system-ui, sans-serif;
+  color: #0a0a0a;
+  background: #ffffff;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  box-sizing: border-box;
+}
+.sophia-field input:focus {
+  border-color: #0a0a0a;
+  box-shadow: 0 0 0 3px rgba(10,10,10,0.08);
+}
+.sophia-field input::placeholder { color: #a3a3a3; }
+
+/* ---- Password wrapper ---- */
+.sophia-input-wrapper {
+  position: relative;
+}
+.sophia-input-wrapper input {
+  width: 100%;
+  padding: 10px 44px 10px 14px;
+  border: 1.5px solid #e5e5e5;
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: 'Inter', system-ui, sans-serif;
+  color: #0a0a0a;
+  background: #ffffff;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  box-sizing: border-box;
+}
+.sophia-input-wrapper input:focus {
+  border-color: #0a0a0a;
+  box-shadow: 0 0 0 3px rgba(10,10,10,0.08);
+}
+.sophia-input-wrapper input::placeholder { color: #a3a3a3; }
+.sophia-toggle-pw {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 1;
+  padding: 0;
+  color: #737373;
+}
+
+/* ---- Buttons ---- */
+.sophia-btn-primary {
+  width: 100%;
+  padding: 12px;
+  background: #0a0a0a;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: 'Inter', system-ui, sans-serif;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  margin-top: 4px;
+}
+.sophia-btn-primary:hover:not(:disabled) {
+  background: #262626;
+  transform: translateY(-1px);
+}
+.sophia-btn-primary:active:not(:disabled) { transform: translateY(0); }
+.sophia-btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.sophia-btn-google {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 11px 20px;
+  border: 1.5px solid #e5e5e5;
+  border-radius: 10px;
+  background: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  color: #0a0a0a;
+  cursor: pointer;
+  font-family: 'Inter', system-ui, sans-serif;
+  transition: background 0.15s;
+}
+.sophia-btn-google:hover {
+  background: #f5f5f5;
+}
+
+/* ---- Divider ---- */
+.sophia-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+  color: #a3a3a3;
+  font-size: 13px;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+.sophia-divider::before,
+.sophia-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #e5e5e5;
+}
+
+/* ---- Badges ---- */
+.sophia-badge-soon {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  background: #0a0a0a;
+  color: #ffffff;
+  padding: 2px 6px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+/* ---- Footer text ---- */
+.sophia-footer-text {
+  margin: 20px 0 0;
+  text-align: center;
+  font-size: 13px;
+  color: #737373;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+.sophia-link {
+  color: #0a0a0a;
+  font-weight: 600;
+  text-decoration: none;
+}
+.sophia-link:hover { text-decoration: underline; }
+.sophia-muted-note {
+  font-size: 11px;
+  color: #a3a3a3;
+}
+
+/* Login: label row with forgot password link */
+.login-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.login-forgot {
+  font-size: 12px;
+  font-weight: 500;
+  color: #737373;
+}
+.login-forgot:hover { color: #0a0a0a; }
+
+/* ============================================
+   Shared Responsive Navbar Styles
+   ============================================ */
+.jobs-nav {
+  background: #ffffff;
+  border-bottom: 1px solid #e5e5e5;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.jobs-nav-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+.jobs-nav-logo {
+  margin-bottom: 0 !important;
+}
+.jobs-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.jobs-nav-email {
+  font-size: 13px;
+  color: #737373;
+  font-weight: 500;
+}
+.jobs-signout-btn {
+  font-size: 13px;
+  font-weight: 500;
+  font-family: 'Inter', system-ui, sans-serif;
+  color: #0a0a0a;
+  background: none;
+  border: 1.5px solid #e5e5e5;
+  border-radius: 8px;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.jobs-signout-btn:hover {
+  background: #f5f5f5;
+  border-color: #d4d4d4;
+}
+
+@media (max-width: 640px) {
+  .jobs-nav-inner {
+    padding: 0 12px;
+  }
+  .jobs-nav-right {
+    gap: 8px;
+  }
+  .jobs-nav-email {
+    display: none;
+  }
+  .jobs-signout-btn {
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+}

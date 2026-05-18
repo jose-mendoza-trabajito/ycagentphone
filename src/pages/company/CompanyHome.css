@@ -1,0 +1,732 @@
+/* ── Page shell ─────────────────────────────────────── */
+.company-home-page {
+  min-height: 100svh;
+  background: #000000;
+  color: #ffffff;
+  font-family: 'Inter', system-ui, sans-serif;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.company-home-page::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80vw;
+  height: 60vh;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(139, 92, 246, 0.12) 0%,
+    rgba(59, 130, 246, 0.08) 40%,
+    transparent 70%
+  );
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* ── Card ───────────────────────────────────────────── */
+.company-home-card {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 720px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 32px 36px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* ── Card header (logo + sign out) ──────────────────── */
+.company-home-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32px;
+}
+
+.company-home-logo {
+  display: flex;
+  align-items: baseline;
+}
+.company-home-logo-text {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: #ffffff;
+}
+.company-home-logo-dot {
+  font-size: 26px;
+  font-weight: 800;
+  color: #8b5cf6;
+  line-height: 1;
+}
+
+.company-home-signout {
+  padding: 8px 20px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #a3a3a3;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.company-home-signout:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+.company-home-signout:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Title row (heading + create button) ────────────── */
+.company-home-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.company-home-heading {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin: 0 0 6px;
+}
+
+.company-home-sub {
+  color: #a3a3a3;
+  font-size: 14px;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.company-home-create-btn {
+  flex-shrink: 0;
+  padding: 10px 20px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+  border: none;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.1s ease;
+  white-space: nowrap;
+}
+.company-home-create-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+.company-home-create-btn:active {
+  transform: translateY(0);
+}
+
+/* ── Job list ───────────────────────────────────────── */
+.job-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.job-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.job-row:hover {
+  background: rgba(139, 92, 246, 0.08);
+  border-color: rgba(139, 92, 246, 0.25);
+}
+
+.job-row-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.job-row-title {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.job-row-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.job-row-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  background: rgba(139, 92, 246, 0.2);
+  border: 1px solid rgba(139, 92, 246, 0.4);
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #c4b5fd;
+  text-transform: capitalize;
+}
+
+.job-row-meta-item {
+  font-size: 12px;
+  color: #a3a3a3;
+}
+
+.job-row-desc {
+  font-size: 13px;
+  color: #737373;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.job-row-edit-btn {
+  flex-shrink: 0;
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #a3a3a3;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.job-row-edit-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* ── Job list states ────────────────────────────────── */
+.job-list-status {
+  color: #a3a3a3;
+  font-size: 14px;
+  text-align: center;
+  padding: 32px 0;
+}
+
+.job-list-error {
+  text-align: center;
+  padding: 32px 0;
+}
+.job-list-error-text {
+  color: #f87171;
+  font-size: 14px;
+  margin: 0 0 12px;
+}
+.job-list-retry-btn {
+  padding: 8px 20px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.job-list-retry-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.job-list-empty {
+  text-align: center;
+  padding: 48px 0;
+  color: #737373;
+  font-size: 14px;
+}
+
+/* ── Modal backdrop ─────────────────────────────────── */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: 24px 16px;
+}
+
+/* ── Modal panel ────────────────────────────────────── */
+.modal-panel {
+  background: #111111;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  width: 100%;
+  max-width: 540px;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modal-panel-form {
+  max-width: 640px;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  flex-shrink: 0;
+}
+
+.modal-title {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0;
+  color: #ffffff;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  color: #737373;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: color 0.15s, background 0.15s;
+}
+.modal-close:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.modal-body {
+  overflow-y: auto;
+  padding: 24px;
+  flex: 1;
+}
+
+.modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  flex-shrink: 0;
+}
+
+/* ── Modal buttons ──────────────────────────────────── */
+.modal-btn-secondary {
+  padding: 9px 18px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #d4d4d4;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.modal-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.modal-btn-primary {
+  padding: 9px 22px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+  border: none;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+.modal-btn-primary:hover:not(:disabled) {
+  opacity: 0.9;
+}
+.modal-btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.modal-btn-apply {
+  padding: 9px 22px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+  border: none;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+
+/* ── Preview modal content ──────────────────────────── */
+.preview-job-title {
+  font-size: 22px;
+  font-weight: 800;
+  margin: 0 0 14px;
+  color: #ffffff;
+}
+
+.preview-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.preview-meta-item {
+  font-size: 13px;
+  color: #a3a3a3;
+}
+
+.preview-section {
+  margin-top: 20px;
+}
+
+.preview-section-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #737373;
+  margin: 0 0 10px;
+}
+
+.preview-description {
+  font-size: 14px;
+  color: #d4d4d4;
+  line-height: 1.65;
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.preview-questions {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  counter-reset: question-counter;
+}
+
+.preview-question-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  counter-increment: question-counter;
+}
+.preview-question-item::before {
+  content: counter(question-counter) '.';
+  font-size: 12px;
+  font-weight: 700;
+  color: #737373;
+  flex-shrink: 0;
+}
+
+.preview-question-text {
+  flex: 1;
+  font-size: 13px;
+  color: #d4d4d4;
+}
+
+.preview-required-badge {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #f59e0b;
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  border-radius: 4px;
+  padding: 2px 6px;
+  flex-shrink: 0;
+}
+
+/* ── Form modal fields ──────────────────────────────── */
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-server-error {
+  padding: 12px 16px;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  border-radius: 8px;
+  color: #fca5a5;
+  font-size: 13px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-row {
+  display: flex;
+  gap: 14px;
+}
+
+.form-field-half {
+  flex: 1;
+}
+
+.form-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #a3a3a3;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.form-input,
+.form-textarea,
+.form-select {
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  color: #ffffff;
+  font-size: 14px;
+  font-family: 'Inter', system-ui, sans-serif;
+  outline: none;
+  transition: border-color 0.15s;
+  width: 100%;
+  box-sizing: border-box;
+}
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: #525252;
+}
+.form-input:focus,
+.form-textarea:focus,
+.form-select:focus {
+  border-color: rgba(139, 92, 246, 0.5);
+}
+.form-input.form-input-error,
+.form-textarea.form-input-error,
+.form-select.form-input-error {
+  border-color: rgba(239, 68, 68, 0.5);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.form-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23737373' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+  cursor: pointer;
+}
+.form-select option {
+  background: #1a1a1a;
+  color: #ffffff;
+}
+
+.form-error {
+  font-size: 12px;
+  color: #f87171;
+}
+
+/* ── Questions builder ──────────────────────────────── */
+.form-questions-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.form-questions-empty {
+  font-size: 13px;
+  color: #525252;
+  margin: 4px 0 0;
+}
+
+.form-add-question-btn {
+  padding: 5px 12px;
+  border-radius: 8px;
+  background: rgba(139, 92, 246, 0.15);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  color: #c4b5fd;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.form-add-question-btn:hover {
+  background: rgba(139, 92, 246, 0.25);
+}
+
+.form-question-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.form-question-input {
+  flex: 1;
+}
+
+.form-question-required {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #a3a3a3;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.form-question-required input[type='checkbox'] {
+  accent-color: #8b5cf6;
+  cursor: pointer;
+}
+
+.form-question-remove {
+  background: none;
+  border: none;
+  color: #525252;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  transition: color 0.15s, background 0.15s;
+}
+.form-question-remove:hover {
+  color: #f87171;
+  background: rgba(239, 68, 68, 0.08);
+}
+
+/* ============================================
+   Recruiter Dashboard Mobile Responsiveness
+   ============================================ */
+@media (max-width: 640px) {
+  .company-home-page {
+    padding: 16px 12px;
+  }
+  .company-home-card {
+    padding: 24px 16px;
+    border-radius: 16px;
+  }
+  .company-home-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .company-home-signout {
+    width: 100%;
+    text-align: center;
+    padding: 10px;
+  }
+  .company-home-title-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+  .company-home-create-btn {
+    width: 100%;
+    text-align: center;
+    padding: 12px;
+    box-sizing: border-box;
+    justify-content: center;
+  }
+  .job-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding: 16px;
+  }
+  .job-row-main {
+    flex: none;
+    width: 100%;
+  }
+  .job-row-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .job-row-edit-btn {
+    width: 100%;
+    text-align: center;
+    padding: 12px;
+    box-sizing: border-box;
+    align-self: stretch;
+    justify-content: center;
+  }
+  .form-row {
+    flex-direction: column;
+    gap: 16px;
+  }
+  .form-question-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .form-question-input {
+    width: 100%;
+  }
+  .form-question-required {
+    align-self: flex-start;
+  }
+  .form-question-remove {
+    align-self: flex-end;
+  }
+  
+  /* Modal responsive sizes */
+  .modal-overlay {
+    padding: 12px;
+  }
+  .modal-panel {
+    width: 100%;
+    max-height: 90vh;
+    border-radius: 16px;
+  }
+  .modal-header, .modal-footer {
+    padding: 16px;
+  }
+  .modal-body {
+    padding: 16px;
+  }
+}

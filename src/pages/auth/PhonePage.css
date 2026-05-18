@@ -1,0 +1,146 @@
+/* PhonePage-specific styles */
+
+.phone-steps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.phone-step {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  font-family: 'Inter', system-ui, sans-serif;
+  border: 2px solid #e5e5e5;
+  color: #a3a3a3;
+  background: #ffffff;
+  transition: all 0.2s ease;
+}
+.phone-step--done {
+  background: #0a0a0a;
+  border-color: #0a0a0a;
+  color: #ffffff;
+}
+.phone-step--active {
+  border-color: #0a0a0a;
+  color: #0a0a0a;
+  font-weight: 800;
+}
+.phone-step--upcoming {
+  border-color: #e5e5e5;
+  color: #d4d4d4;
+}
+
+.phone-step-line {
+  width: 40px;
+  height: 2px;
+  background: #e5e5e5;
+}
+.phone-step-line--done {
+  background: #0a0a0a;
+}
+
+.phone-steps-label {
+  text-align: center;
+  font-size: 12px;
+  color: #a3a3a3;
+  margin: 0 0 24px;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* Phone input row */
+.phone-input-row {
+  display: flex;
+  align-items: stretch;
+  border: 1.5px solid #e5e5e5;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.phone-input-row:focus-within {
+  border-color: #0a0a0a;
+  box-shadow: 0 0 0 3px rgba(10,10,10,0.08);
+}
+.phone-prefix {
+  padding: 10px 14px;
+  background: #f5f5f5;
+  border-right: 1.5px solid #e5e5e5;
+  font-size: 14px;
+  font-weight: 600;
+  color: #404040;
+  font-family: 'Inter', system-ui, sans-serif;
+  display: flex;
+  align-items: center;
+  user-select: none;
+}
+.phone-input-row input {
+  flex: 1;
+  padding: 10px 14px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  font-family: 'Inter', system-ui, sans-serif;
+  color: #0a0a0a;
+  background: #ffffff;
+}
+.phone-input-row input::placeholder { color: #a3a3a3; }
+
+.phone-hint {
+  font-size: 12px;
+  color: #a3a3a3;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* OTP stub section */
+.phone-otp-section {
+  margin-top: 32px;
+  padding: 20px;
+  background: #fafafa;
+  border: 1.5px dashed #e5e5e5;
+  border-radius: 12px;
+}
+.phone-otp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.phone-otp-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #737373;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+.phone-otp-inputs {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+.phone-otp-box {
+  width: 40px;
+  height: 44px;
+  border: 1.5px solid #e5e5e5;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+  font-family: 'Inter', system-ui, sans-serif;
+  color: #d4d4d4;
+  background: #ffffff;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.phone-otp-hint {
+  font-size: 12px;
+  color: #a3a3a3;
+  text-align: center;
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+}

@@ -1,0 +1,253 @@
+/* ============================================
+   Company Auth — aligned with LandingPage aesthetic
+   ============================================ */
+
+/* --- Page wrapper --- */
+.company-auth-page {
+  min-height: 100svh;
+  background: #000000;
+  color: #ffffff;
+  font-family: 'Inter', system-ui, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Ambient orb — matches landing */
+.company-auth-page::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80vw;
+  height: 60vh;
+  background: radial-gradient(ellipse at center, rgba(139, 92, 246, 0.12) 0%, rgba(59, 130, 246, 0.08) 40%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* Grid background — matches landing */
+.company-auth-page::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  -webkit-mask-image: radial-gradient(ellipse 100% 100% at 50% 0%, black 30%, transparent 80%);
+  mask-image: radial-gradient(ellipse 100% 100% at 50% 0%, black 30%, transparent 80%);
+  pointer-events: none;
+}
+
+/* --- Card --- */
+.company-auth-card {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 420px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 40px 36px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* --- Logo --- */
+.company-auth-logo {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  margin-bottom: 32px;
+  text-decoration: none;
+}
+.company-auth-logo-text {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: #ffffff;
+}
+.company-auth-logo-dot {
+  font-size: 28px;
+  font-weight: 800;
+  color: #8b5cf6;
+  line-height: 1;
+}
+
+/* --- Headings --- */
+.company-auth-heading {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin: 0 0 8px;
+  text-align: center;
+}
+.company-auth-subheading {
+  font-size: 15px;
+  color: #a3a3a3;
+  margin: 0 0 28px;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* --- Google button --- */
+.company-btn-google {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-bottom: 20px;
+}
+.company-btn-google:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+.company-btn-google:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* --- Divider --- */
+.company-auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  color: #525252;
+  font-size: 13px;
+}
+.company-auth-divider::before,
+.company-auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* --- Form --- */
+.company-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.company-auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.company-auth-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #d4d4d4;
+}
+.company-auth-field input {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+.company-auth-field input::placeholder { color: #525252; }
+.company-auth-field input:focus {
+  border-color: rgba(139, 92, 246, 0.5);
+  background: rgba(139, 92, 246, 0.04);
+}
+
+/* Password wrapper for toggle */
+.company-auth-input-wrapper {
+  position: relative;
+}
+.company-auth-input-wrapper input {
+  padding-right: 44px;
+}
+.company-auth-toggle-pw {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  color: #737373;
+  padding: 0;
+}
+
+/* --- Error alert --- */
+.company-auth-error {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
+  font-size: 13px;
+}
+
+/* --- Primary button --- */
+.company-btn-primary {
+  width: 100%;
+  padding: 13px 20px;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #000000;
+  font-size: 15px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 4px;
+}
+.company-btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(255, 255, 255, 0.15);
+}
+.company-btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* --- Footer link --- */
+.company-auth-footer {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 13px;
+  color: #737373;
+}
+.company-auth-footer a {
+  color: #c4b5fd;
+  text-decoration: none;
+  font-weight: 600;
+}
+.company-auth-footer a:hover { text-decoration: underline; }
+
+/* --- Responsive --- */
+@media (max-width: 480px) {
+  .company-auth-card {
+    padding: 32px 24px;
+    border-radius: 16px;
+  }
+  .company-auth-heading { font-size: 22px; }
+}
